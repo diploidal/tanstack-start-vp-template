@@ -10,6 +10,14 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 
 `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
 
+## Imports
+
+Import `defineConfig` from `vite-plus` in `vite.config.ts`. Import test APIs from `vite-plus/test`, for example `import { describe, expect, it } from 'vite-plus/test'`, not from `vitest`. A single `vite-plus` install provides them.
+
+## Running Scripts
+
+Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`. `vp node <file>` runs plain Node.js.
+
 ## Tool Versions
 
 Run `vp toolchain` to show versions and relationships in the active Vite+
@@ -32,3 +40,9 @@ release. Add a tool name to select part of the graph. For example, run
 - Put each query in a `queryOptions()` factory in `src/lib/queries/`; use a `createServerFn` as `queryFn` for server-only code
 - In loaders call `context.queryClient.query(options)`; in components use `useSuspenseQuery(options)` with the same factory
 - Don't use deprecated `ensureQueryData`, `fetchQuery` or `prefetchQuery` - use `queryClient.query()`
+
+## Dependencies
+
+- Update with `vp` (`vp update`, `vp migrate`, `vp env pin`), never by editing versions by hand - steps are in `README.md` ("Updating dependencies")
+- Keep `@cloudflare/vite-plugin` on 1.x - 2.x needs `cloudflare.config.ts` and the `cf` CLI instead of `wrangler.jsonc` and Wrangler
+- Keep `@types/node` on the Node major from `.node-version`

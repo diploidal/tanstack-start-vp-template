@@ -3,9 +3,9 @@
 # package.json). Bump the URL tag and `setup-ref` together.
 # https://viteplus.dev/guide/ci#gitlab-ci-cd
 include:
-  - remote: "https://raw.githubusercontent.com/voidzero-dev/setup-vp/v1.21.2/gitlab/setup-vp.yml"
+  - remote: "https://raw.githubusercontent.com/voidzero-dev/setup-vp/v1.23.1/gitlab/setup-vp.yml"
     inputs:
-      setup-ref: "v1.21.2"
+      setup-ref: "v1.23.1"
       node-version-file: ".node-version"
 
 # The template needs Node to run and Bash + curl to bootstrap. Full image, not

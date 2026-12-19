@@ -184,3 +184,23 @@ Manual deploy from your machine:
 wrangler login
 vpr deploy
 ```
+
+## Updating dependencies
+
+Use `vp`, not manual edits in `package.json`:
+
+```bash
+vp outdated                                   # what is behind
+vp update vite-plus --latest                  # Vite+ itself
+./node_modules/.bin/vp migrate                # line up Vite, Vitest and the catalog with it
+vp update --latest '!@cloudflare/vite-plugin' '!@types/node' '!vite' '!vite-plus'
+vp update @cloudflare/vite-plugin @types/node # newest inside the current range
+vp env pin pnpm@<version>                     # package manager in `devEngines`
+```
+
+Then run `vp check`, `vp test` and `vp build`.
+
+- `vite` and `vite-plus` are catalog entries in `pnpm-workspace.yaml` - `vp migrate` keeps them in sync, don't bump them by hand
+- `@cloudflare/vite-plugin` stays on 1.x - 2.x replaces `wrangler.jsonc` with `cloudflare.config.ts` and deploys with the `cf` CLI instead of Wrangler; move once the TanStack Start and Cloudflare guides do
+- `@types/node` follows the Node major in `.node-version`
+- CI: bump the `setup-vp` URL tag and `setup-ref` together in `.gitlab-ci.yml` - versions are on the [releases page](https://github.com/voidzero-dev/setup-vp/releases)
