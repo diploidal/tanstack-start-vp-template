@@ -27,7 +27,14 @@ vp create github:diploidal/tanstack-start-vp-template --package-manager pnpm --g
 - `--no-agent` / `--no-editor` - skip `vp`'s own agent files and editor settings; the template already has `AGENTS.md`, `.vscode/` and `.zed/`
 - Add `--no-interactive` to skip all prompts
 
-Then rename the project in `package.json` and `wrangler.jsonc` - the `wrangler.jsonc` `name` is the Worker name, so a leftover template name would overwrite the template's Worker on deploy.
+### After creating a project
+
+1. Rename it in `package.json`
+2. Rename it in `wrangler.jsonc` - this is the Worker name, so a leftover template name would overwrite the template's Worker on deploy
+3. Change the browser tab title in `src/routes/__root.tsx`
+4. Change the app name and icon in `src/components/app-sidebar.tsx`
+5. Replace the favicons in `public/`
+6. Delete the query example: `src/routes/query-example.tsx`, `src/lib/queries/server-time.ts` and its link in `src/components/app-sidebar.tsx`
 
 ## Getting started
 
@@ -148,7 +155,6 @@ function Todos() {
 
 - Loader starts the fetch on the server or on link hover (preload); the component reads the cache
 - Use `queryClient.query()` - `ensureQueryData` / `fetchQuery` / `prefetchQuery` are deprecated
-- Starting a new project: delete `src/routes/query-example.tsx`, `src/lib/queries/server-time.ts` and its link in `src/components/app-sidebar.tsx`
 
 ## Env vars
 
