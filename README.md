@@ -18,7 +18,7 @@ Simple starter for [TanStack Start](https://tanstack.com/start) apps, deployed t
 ## Create a new project from this template
 
 ```bash
-vp create github:diploidal/tanstack-start-vp-tempalte --package-manager pnpm --git --no-agent --no-editor -- my-app
+vp create github:diploidal/tanstack-start-vp-template --package-manager pnpm --git --no-agent --no-editor -- my-app
 ```
 
 - `-- my-app` - folder for the new project (`--directory` only works for built-in templates)
