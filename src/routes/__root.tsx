@@ -6,11 +6,9 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ClientThemeProvider } from "@wrksz/themes/client";
 import { ThemeScript } from "@wrksz/themes/script";
 
+import { AppShell } from "@/components/app-shell";
 import { ErrorBoundary } from "@/components/error-boundary";
-import { Footer } from "@/components/footer";
 import { KumoProvider } from "@/components/kumo-provider";
-import { Main } from "@/components/main";
-import { Nav } from "@/components/nav";
 import { NotFound } from "@/components/not-found";
 import { themeConfig } from "@/lib/theme";
 import appCss from "../globals.css?url";
@@ -33,6 +31,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      // Fallback for browsers and tools without SVG favicon support
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "32x32",
       },
       {
         rel: "icon",
@@ -64,12 +68,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <ClientThemeProvider {...themeConfig}>
           <KumoProvider>
-            {/* `isolate` keeps Kumo popups, portaled to <body>, above the app */}
-            <div className="isolate grid min-h-dvh grid-rows-[auto_1fr_auto]">
-              <Nav />
-              <Main>{children}</Main>
-              <Footer />
-            </div>
+            <AppShell>{children}</AppShell>
           </KumoProvider>
         </ClientThemeProvider>
         <TanStackDevtools

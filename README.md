@@ -60,10 +60,10 @@ App runs on http://localhost:5173.
 
 ```
 src/
-  components/    app components; kumo-provider.tsx sets up Kumo
+  components/    app components; app-shell.tsx is the layout, kumo-provider.tsx sets up Kumo
   lib/           shared helpers (theme config)
     queries/     `queryOptions` factories + their server functions
-  routes/        file-based routes; __root.tsx is the app shell
+  routes/        file-based routes; __root.tsx is the HTML document and providers
   globals.css    Kumo + Tailwind imports, base styles
   vite-env.d.ts  client env var types
 public/                     static files (favicons)
@@ -98,6 +98,14 @@ pnpm exec kumo blocks      # bigger ready-made blocks, copied in with `kumo add 
 - Merge class names with `cn` from `@cloudflare/kumo`
 - The `kumo-design` [skill](https://kumo-ui.com/skill/) in `.agents/skills/` teaches coding agents Kumo's design rules - update it with `vpx skills update`
 - Charts need one extra package, left out by default to keep apps light - run `vp add echarts` when you add the first chart, then see `pnpm exec kumo doc TimeseriesChart`
+
+### App shell
+
+`AppShell` wraps every page: sidebar, top bar with the theme selector and page content.
+
+- Add a page to the sidebar in `navItems` in `src/components/app-sidebar.tsx` - paths are type-checked against your routes
+- Change the app name and icon in `Sidebar.Header` in the same file
+- On desktop the sidebar collapses to icons; below 768px it opens as a slide-in menu
 
 ## Theming
 
@@ -140,7 +148,7 @@ function Todos() {
 
 - Loader starts the fetch on the server or on link hover (preload); the component reads the cache
 - Use `queryClient.query()` - `ensureQueryData` / `fetchQuery` / `prefetchQuery` are deprecated
-- Starting a new project: delete `src/routes/query-example.tsx`, `src/lib/queries/server-time.ts` and its link in `src/components/nav.tsx`
+- Starting a new project: delete `src/routes/query-example.tsx`, `src/lib/queries/server-time.ts` and its link in `src/components/app-sidebar.tsx`
 
 ## Env vars
 

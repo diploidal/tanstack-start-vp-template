@@ -39,6 +39,7 @@ release. Add a tool name to select part of the graph. For example, run
 - Use components from `@cloudflare/kumo` and icons from `@phosphor-icons/react` - run `pnpm exec kumo ls` and `pnpm exec kumo doc <Component>` before writing your own
 - Style with Kumo tokens (`bg-kumo-base`, `text-kumo-default`), never raw Tailwind colors or `dark:` variants
 - Follow the `kumo-design` skill in `.agents/skills/`
+- Every page renders inside `AppShell` (`src/components/app-shell.tsx`) - add sidebar links to `navItems` in `src/components/app-sidebar.tsx`
 - Charts: `echarts` is left out on purpose to keep apps light. When the first chart is needed, run `vp add echarts` (Kumo needs 6.x) and use Kumo's chart components (`Chart`, `TimeseriesChart`, ...), not another chart library. Import only the needed modules from `echarts/core`, pass them in the `echarts` prop, and set `isDarkMode` from `resolvedTheme` (`useTheme()`)
 
 ## Data fetching (TanStack Query)
