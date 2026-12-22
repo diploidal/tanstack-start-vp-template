@@ -6,9 +6,9 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ClientThemeProvider } from "@wrksz/themes/client";
 import { ThemeScript } from "@wrksz/themes/script";
 
-import { AriaRouterProvider } from "@/components/aria-router-provider";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Footer } from "@/components/footer";
+import { KumoProvider } from "@/components/kumo-provider";
 import { Main } from "@/components/main";
 import { Nav } from "@/components/nav";
 import { NotFound } from "@/components/not-found";
@@ -63,11 +63,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ClientThemeProvider {...themeConfig}>
-          <AriaRouterProvider>
-            <Nav />
-            <Main>{children}</Main>
-            <Footer />
-          </AriaRouterProvider>
+          <KumoProvider>
+            {/* `isolate` keeps Kumo popups, portaled to <body>, above the app */}
+            <div className="isolate grid min-h-dvh grid-rows-[auto_1fr_auto]">
+              <Nav />
+              <Main>{children}</Main>
+              <Footer />
+            </div>
+          </KumoProvider>
         </ClientThemeProvider>
         <TanStackDevtools
           config={{

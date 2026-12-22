@@ -1,14 +1,17 @@
+import { Text } from "@cloudflare/kumo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
-    <div>
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
+    <div className="grid gap-1.5">
+      <Text variant="heading" size="lg" as="h1">
+        Welcome to TanStack Start
+      </Text>
+      <Text>
+        Edit <code className="text-[0.9em]">src/routes/index.tsx</code> to get started.
+      </Text>
     </div>
   );
 }

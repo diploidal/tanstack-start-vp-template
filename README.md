@@ -4,16 +4,16 @@ Simple starter for [TanStack Start](https://tanstack.com/start) apps, deployed t
 
 ## Stack
 
-| Area      | Tool                                                                                               |
-| --------- | -------------------------------------------------------------------------------------------------- |
-| Framework | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router)      |
-| Toolchain | [Vite+](https://viteplus.dev) (`vp`) - dev, build, lint, format, test                              |
-| UI        | [shadcn/ui](https://ui.shadcn.com) on [React Aria](https://react-aria.adobe.com) + Tailwind CSS v4 |
-| Theming   | [`@wrksz/themes`](https://themes.wrksz.dev) - light / dark / system via `[data-theme]`             |
-| Data      | [TanStack Query](https://tanstack.com/query) - cached server state, SSR hydration                  |
-| Env vars  | Vite `import.meta.env` (client) + Cloudflare Worker `env` (server)                                 |
-| Deploy    | Cloudflare Workers (`@cloudflare/vite-plugin` + Wrangler)                                          |
-| Compiler  | React Compiler                                                                                     |
+| Area      | Tool                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------- |
+| Framework | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) |
+| Toolchain | [Vite+](https://viteplus.dev) (`vp`) - dev, build, lint, format, test                         |
+| UI        | [Kumo UI](https://kumo-ui.com) + Tailwind CSS v4, [Phosphor](https://phosphoricons.com) icons |
+| Theming   | [`@wrksz/themes`](https://themes.wrksz.dev) - light / dark / system via `[data-mode]`         |
+| Data      | [TanStack Query](https://tanstack.com/query) - cached server state, SSR hydration             |
+| Env vars  | Vite `import.meta.env` (client) + Cloudflare Worker `env` (server)                            |
+| Deploy    | Cloudflare Workers (`@cloudflare/vite-plugin` + Wrangler)                                     |
+| Compiler  | React Compiler                                                                                |
 
 ## Create a new project from this template
 
@@ -60,12 +60,11 @@ App runs on http://localhost:5173.
 
 ```
 src/
-  components/
-    ui/          shadcn components (generated - edit freely)
-  lib/           shared helpers (theme config, utils)
+  components/    app components; kumo-provider.tsx sets up Kumo
+  lib/           shared helpers (theme config)
     queries/     `queryOptions` factories + their server functions
   routes/        file-based routes; __root.tsx is the app shell
-  globals.css    theme variables, Tailwind theme, base styles
+  globals.css    Kumo + Tailwind imports, base styles
   vite-env.d.ts  client env var types
 public/                     static files (favicons)
 worker-configuration.d.ts   generated Worker types (gitignored, made on `vp install`)
@@ -75,21 +74,38 @@ Imports use the `@/` alias for `src/`.
 
 ## UI components
 
-Add shadcn components with the CLI - they come as React Aria versions (`aria-mira` style in `components.json`):
+Components come from [Kumo UI](https://kumo-ui.com), Cloudflare's React library:
 
-```bash
-pnpm exec shadcn add dialog
+```tsx
+import { Button } from "@cloudflare/kumo";
+import { PlusIcon } from "@phosphor-icons/react";
+
+<Button variant="primary" icon={PlusIcon}>
+  Create
+</Button>;
 ```
 
-React Aria links (e.g. `LinkButton`) navigate through TanStack Router thanks to `AriaRouterProvider` in `__root.tsx`.
+Browse components from the terminal:
+
+```bash
+pnpm exec kumo ls          # list all components
+pnpm exec kumo doc Button  # props and examples
+pnpm exec kumo blocks      # bigger ready-made blocks, copied in with `kumo add <name>`
+```
+
+- `KumoProvider` in `__root.tsx` makes Kumo links (`Link`, `LinkButton`) navigate through TanStack Router and turns on toasts (`useKumoToastManager()`)
+- Use Kumo color classes (`bg-kumo-base`, `text-kumo-subtle`), not raw Tailwind colors
+- Merge class names with `cn` from `@cloudflare/kumo`
+- The `kumo-design` [skill](https://kumo-ui.com/skill/) in `.agents/skills/` teaches coding agents Kumo's design rules - update it with `vpx skills update`
+- Charts need one extra package, left out by default to keep apps light - run `vp add echarts` when you add the first chart, then see `pnpm exec kumo doc TimeseriesChart`
 
 ## Theming
 
-- Theme lives on `<html data-theme="light|dark">`
+- Theme lives on `<html data-mode="light|dark">`
 - Defaults to `system` until the user picks one; the choice is saved in `localStorage`
 - `ThemeScript` in `<head>` sets the theme before first paint - no flash
 - Shared config is in `src/lib/theme.ts`
-- Theme colors are CSS variables in `src/globals.css`; `dark:` Tailwind variants follow `[data-theme="dark"]`
+- Kumo color classes switch with the theme on their own - don't use `dark:` variants
 
 ## Data fetching
 

@@ -14,7 +14,7 @@ const config = defineConfig({
     "*": () => "vp check",
   },
   fmt: {
-    ignorePatterns: ["src/routeTree.gen.ts", "worker-configuration.d.ts"],
+    ignorePatterns: ["src/routeTree.gen.ts", "worker-configuration.d.ts", ".agents/skills"],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],

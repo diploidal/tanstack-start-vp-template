@@ -9,7 +9,7 @@ export const isThemeOption = (value: unknown): value is ThemeOption =>
 
 // Shared by ThemeScript and ThemeProvider - the docs require both to use the same config
 export const themeConfig = {
-  attribute: "data-theme",
-  // Match --background in globals.css
-  themeColor: { light: "#ffffff", dark: "#0a0a0a" },
+  attribute: "data-mode",
+  // Match Kumo's `bg-kumo-canvas`
+  themeColor: { light: "#fbfbfb", dark: "#030303" },
 } satisfies Omit<ThemeProviderProps, "children">;

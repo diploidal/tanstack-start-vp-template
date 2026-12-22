@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "kumo-design": {
+      "commit": "582d2df7f12200fd9fce5e52ae51c668c5d0eef1",
+      "computedHash": "1e9e2fe1a83685757cb5fed7b6a538fe0a07264a9a9e50b0af32bffe242264b6",
+      "skillPath": "skills/kumo-design/SKILL.md",
+      "source": "cloudflare/kumo",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
